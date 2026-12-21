@@ -1,0 +1,13 @@
+services:
+  gateway:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      MODEL_MOCK: "1"          # flip to "0" once the model server below is up
+      MODEL_BASE_URL: "http://ollama:11434/v1"
+    depends_on: [ollama]
+  ollama:                      # CPU fallback; skip this service if you have a GPU + vLLM
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama-models:/root/.ollama"]
+volumes: { ollama-models: {} }
