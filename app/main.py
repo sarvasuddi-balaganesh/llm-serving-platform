@@ -22,7 +22,7 @@ class Message(BaseModel):
     content: str
 
 class ChatRequest(BaseModel):
-    model: str = "llama3.2:3b"
+    model: str = "qwen2.5:3b"
     messages: list[Message] = Field(min_length=1)
     temperature: float = 0.7
     max_tokens: int | None = None

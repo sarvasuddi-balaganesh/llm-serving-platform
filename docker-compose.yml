@@ -5,7 +5,8 @@ services:
     environment:
       MODEL_MOCK: "1"          # flip to "0" once the model server below is up
       MODEL_BASE_URL: "http://ollama:11434/v1"
-    depends_on: [ollama]
+    # No depends_on: Day 1 mock mode must not pull/start Ollama.
+    # Start it explicitly when ready: docker compose up -d ollama
   ollama:                      # CPU fallback; skip this service if you have a GPU + vLLM
     image: ollama/ollama:latest
     ports: ["11434:11434"]
