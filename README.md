@@ -32,3 +32,9 @@ docker compose exec ollama ollama pull qwen2.5:3b
 docker compose up --build gateway
 ```
 Architecture, design decisions, load-test results: added as each day lands.
+
+## Day 2 results (22 Dec 2026)
+- Docker Desktop working after enabling Intel VT-x in BIOS.
+- Gateway container + Ollama container (qwen2.5:3b, 1.9 GB), MODEL_MOCK=0.
+- First real reply via gateway: 37 prompt / 22 completion tokens.
+- Latency: cold start 8,609 ms, warm 1,919 ms (gateway log, request-id attached).
