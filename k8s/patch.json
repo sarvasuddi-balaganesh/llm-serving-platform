@@ -1,0 +1,7 @@
+{
+    "data": {
+        "MODEL_MOCK": "0",
+        "MODEL_BASE_URL": "http://host.docker.internal:11434/v1",
+        "MODEL_NAME": "qwen2.5:3b"
+    }
+}
