@@ -40,5 +40,60 @@ Architecture, design decisions, load-test results: added as each day lands.
 - Latency: cold start 8,609 ms, warm 1,919 ms (gateway log, request-id attached).
 
 
-## Day3
-cluster name, the two-stage proof, real-model reply + latency.
+## Day 3 — Kubernetes (kind)
+
+
+
+Gateway deployed to a local kind cluster with raw manifests
+
+(`k8s/gateway.yaml`): ConfigMap + Deployment + Service, readiness/liveness
+
+probes on `/health`, resource requests/limits.
+
+
+
+- Config lives in a ConfigMap (`MODEL_MOCK`, `MODEL_BASE_URL`, `MODEL_NAME`),
+
+  so switching mock → real model is a config change, no image rebuild.
+
+- Image loaded into kind with `kind load docker-image` (no registry needed).
+
+- Proof: real `qwen2.5:3b` reply through the gateway pod, probes passing.
+
+
+
+**Debugging note:** `model 'qwen2.5:3b' not found` — two Ollama servers were
+
+sharing port 11434 (native Windows app + Docker container). From PowerShell,
+
+`localhost` hit the container; from the pod, `host.docker.internal` hit the
+
+native app, which didn't have the model. Fixed by quitting the native app.
+
+Lesson: verify from inside the pod, not just from the host — localhost and
+
+host.docker.internal are different network namespaces.
+
+
+
+## Day 4 — Helm chart
+
+
+
+Same manifests wrapped as a Helm chart (`charts/llm-gateway`): values drive
+
+replica count, image tag, model config and resources; templates stay
+
+identical across environments.
+
+
+
+```powershell
+
+helm install llm-gateway charts/llm-gateway
+
+helm upgrade llm-gateway charts/llm-gateway --set replicaCount=2
+
+helm rollback llm-gateway 1
+
+helm history llm-gateway
